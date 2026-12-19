@@ -55,7 +55,7 @@ function first(o: Record<string, any>, keys: string[], fallback="") {
 function normalize(input: any[]): Row[] {
   return input.map((o:any, i:number) => {
     const x = Object.fromEntries(Object.entries(o ?? {}).map(([k,v])=>[k.toLowerCase().replace(/[\s-]+/g,"_"),v]));
-    const n = Number(first(x,["bytes","length","packet_length","frame_len","size"],0));
+    const n = Number(first(x,["bytes","length","packet_length","frame_len","size"],"0"));
     return {
       timestamp:String(first(x,["timestamp","time","datetime","date"],`Record ${i+1}`)),
       source:String(first(x,["source","src","src_ip","source_ip","ip_source"],"Unknown")),
